@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: onda-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ONDA_COOKIE_SECURE
+        value: "1"
+      - key: ONDA_ADMIN_PASSWORD
+        sync: false
+      - key: ONDA_SECRET_KEY
+        generateValue: true
+      - key: ONDA_PUBLIC_URL
+        sync: false
+      - key: ONDA_CURRENCY_CODE
+        value: USD
